@@ -1,0 +1,20 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Node / test artifacts (zero-build repo)
+node_modules/
+npm-debug.log*
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets / local environment
+.env
+.env.*
