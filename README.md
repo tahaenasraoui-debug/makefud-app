@@ -62,3 +62,13 @@ Unit tests use Node's built-in test runner with zero dependencies:
 ```bash
 node --test
 ```
+
+---
+
+## Contributing & Disclaimer
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Please also review [DISCLAIMER.md](DISCLAIMER.md) regarding dietary and nutrition information.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
