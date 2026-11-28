@@ -5,27 +5,21 @@
 
 > Empty fridge? Type what you have. Get recipes sorted by prep time, calories, or ingredient count.
 
-MakeFud is a zero-build, ultra-lean web application that turns whatever ingredients you have left in your pantry or fridge into healthy, realistic meals. It minimizes food waste and takes the stress out of cooking on a budget or with limited time.
-
----
+Zero-build web app for finding recipes from ingredients you already have, sorted by prep time, calories, or ingredient count.
 
 ## Preview
 
 ![MakeFud App Screenshot](screenshot.png)
 
----
-
 ## Features
 
-- **Fridge-to-Plate Matching:** Enter whatever raw ingredients you have on hand (individually or as a comma-separated list) to find recipes that maximize what you already own.
+- **Ingredient Matching:** Enter whatever raw ingredients you have on hand (individually or as a comma-separated list) to find recipes that maximize what you already own.
 - **Missing Ingredients Breakdown:** Normalized word-boundary ingredient matching with singularization shows exactly which extra items a recipe needs without false partial matches.
-- **Zero-Cost Sorting:** Instant client-side sorting by preparation time, calories per serving, or total ingredient count.
+- **Client-Side Sorting:** Instant client-side sorting by preparation time, calories per serving, or total ingredient count.
 - **Offline / Demo Mode:** Ships with built-in mock recipes so you can run and test the app immediately without an API key or internet connection.
 - **Zero-Build Architecture:** Pure HTML, native CSS, and vanilla ES6+ (`index.html` and `app.js`). No `npm`, bundlers, compilers, or heavy frameworks.
 - **Responsive & Accessible:** Dark and light theme support based on system settings, safe-area viewport handling, and full keyboard navigation.
-- **Privacy First:** API keys are stored locally in your browser's `localStorage` and sent strictly to `api.spoonacular.com`.
-
----
+- **Local API Key Storage:** API keys are stored locally in your browser's `localStorage` and sent strictly to `api.spoonacular.com`.
 
 ## Quick Start
 
@@ -62,8 +56,6 @@ Unit tests use Node's built-in test runner with zero dependencies:
 ```bash
 node --test
 ```
-
----
 
 ## Contributing
 
