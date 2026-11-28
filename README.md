@@ -65,9 +65,27 @@ node --test
 
 ---
 
-## Contributing & Disclaimer
+## Contributing
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Please also review [DISCLAIMER.md](DISCLAIMER.md) regarding dietary and nutrition information.
+Contributions, bug reports, and feature suggestions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the full ground rules and good first issues. For larger changes or new features, please open an issue first to discuss the approach before writing code.
+
+1. Fork the repository and create a branch from `main` (e.g., `git checkout -b fix/short-description` or `feat/short-description`).
+2. Keep pull requests focused on a single change and follow the existing code style.
+3. Run the local tests and verify the app in your browser (`index.html` or `python3 -m http.server`) before opening a PR:
+
+   ```bash
+   node --test
+   ```
+
+4. Open a Pull Request describing what changed and why (include a screenshot or GIF for UI changes, and link any related issue).
+
+Keep the zero-build constraint (vanilla HTML, CSS, and ES6+ only — no bundlers or frameworks) and never commit Spoonacular API keys.
+
+When reporting bugs, please include steps to reproduce, expected vs. actual behavior, whether you were in demo or live mode, and your browser/OS details.
+
+## Disclaimer
+
+Please also review [DISCLAIMER.md](DISCLAIMER.md) regarding dietary and nutrition information.
 
 ## License
 
