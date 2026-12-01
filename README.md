@@ -9,7 +9,11 @@ Zero-build web app for finding recipes from ingredients you already have, sorted
 
 ## Preview
 
-![MakeFud App Screenshot](screenshot.png)
+![MakeFud Demo](docs/assets/demo.gif)
+
+| Desktop (1440×900) | Mobile (390×844) |
+| :---: | :---: |
+| ![Desktop](docs/assets/desktop.png) | ![Mobile](docs/assets/mobile.png) |
 
 ## Features
 
