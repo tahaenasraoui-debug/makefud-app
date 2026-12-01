@@ -16,19 +16,18 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1816;--surface:#16231f;--ink:#e8f1ee;--muted:#93a6a0;--line:#28403a;--accent:#7b9bff;--accent-ink:#0b1220;--warn:#ff8a7a;--chip:#22305c;--time:#4a3d12;--cal:#4a2418;--ing:#14402e}}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
 button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:16px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px}
 h1{margin:0;font-size:1.9rem;letter-spacing:-.03em;font-weight:800}
 h1 small{display:block;font-size:.9rem;font-weight:400;color:var(--muted);letter-spacing:0}
-.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.2rem}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.2rem;display:inline-flex;align-items:center;justify-content:center}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
 .tagbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;cursor:text}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:4px 6px 4px 12px;font-size:.95rem}
 .tag button{border:0;background:transparent;cursor:pointer;width:22px;height:22px;border-radius:50%;line-height:1}
-.tag button:hover{background:var(--line)}
 #ing{flex:1;min-width:160px;border:0;background:transparent;padding:8px 4px;outline:none}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
 .primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
@@ -51,15 +50,14 @@ h1 small{display:block;font-size:.9rem;font-weight:400;color:var(--muted);letter
 .missing{font-size:.88rem;color:var(--muted);margin:0}
 .missing b{color:var(--ink)}
 .go{margin-top:auto;font-weight:700;color:var(--accent);text-decoration:none}
-.go:hover{text-decoration:underline}
-.skel{height:300px;border-radius:var(--r);background:linear-gradient(100deg,var(--line) 30%,var(--surface) 50%,var(--line) 70%);background-size:300% 100%;animation:sh 1.3s linear infinite}
-@keyframes sh{to{background-position:-300% 0}}
-@media (prefers-reduced-motion:reduce){.skel{animation:none}}
+.skel{height:300px;border-radius:var(--r);background:var(--line);opacity:.45}
+@media (hover:hover) and (pointer:fine){.tag button:hover{background:var(--line)}.go:hover{text-decoration:underline}}
+@media (prefers-reduced-motion:reduce){.switch input,.switch input::after{transition:none}}
 .state{text-align:center;padding:40px 16px;color:var(--muted)}
 .state .big{font-size:2.6rem}
-.state h3{margin:6px 0;color:var(--ink)}
+.state h2{margin:6px 0;color:var(--ink);font-size:1.25rem}
 .error{border-color:var(--warn);color:var(--warn);text-align:left}
-.error h3{color:var(--warn);margin:0 0 4px}
+.error h2{color:var(--warn);margin:0 0 4px}
 dialog{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0;width:min(440px,calc(100vw - 24px));margin:0 0 0 auto;height:100%;max-height:100%;border-radius:var(--r) 0 0 var(--r);overflow-y:auto}
 dialog.modal{margin:auto;height:auto;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);width:min(580px,calc(100vw - 24px));border-radius:var(--r)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
@@ -88,7 +86,12 @@ footer a{color:inherit}
     <h1>MakeFud <small>Empty fridge? Type what you have.</small></h1>
     <div style="display:flex;gap:10px;align-items:center">
       <span class="pill" id="modePill" hidden>Demo data</span>
-      <button class="icon-btn" id="gear" aria-label="Open settings" title="Settings">&#9881;</button>
+      <button class="icon-btn" id="gear" aria-label="Open settings" title="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -114,11 +117,11 @@ footer a{color:inherit}
   </div>
 
   <main id="out" aria-live="polite">
-    <div class="state"><div class="big">&#129361;</div><h3>Nothing here yet</h3><p>Add two or three ingredients and press Find recipes.</p></div>
+    <div class="state"><div class="big">&#129361;</div><h2>Nothing here yet</h2><p>Add two or three ingredients and press Find recipes.</p></div>
   </main>
 
   <footer>
-    Nutrition data is informational only — <button type="button" class="link-btn" id="openDisclaimer">view disclaimer &amp; attribution</button>.
+    Nutrition data is informational only (<button type="button" class="link-btn" id="openDisclaimer">view disclaimer &amp; attribution</button>).
     Recipe data from <a href="https://spoonacular.com/food-api" target="_blank" rel="noopener noreferrer">spoonacular API</a>. MIT licensed.
   </footer>
 </div>
@@ -248,7 +251,7 @@ footer a{color:inherit}
     if (!S.searched) { bar.hidden = true; return; }
     if (!S.recipes.length) {
       bar.hidden = true;
-      out.innerHTML = `<div class="state"><div class="big">&#128533;</div><h3>No recipes match</h3><p>Remove a tag or try more common ingredients like egg, rice or onion.</p></div>`;
+      out.innerHTML = `<div class="state"><div class="big">&#128533;</div><h2>No recipes match</h2><p>Remove a tag or try more common ingredients like egg, rice or onion.</p></div>`;
       return;
     }
     bar.hidden = false;
@@ -290,7 +293,7 @@ footer a{color:inherit}
       if ((e && e.name === "AbortError") || controller.signal.aborted || activeController !== controller) return;
       S.loading = false; S.recipes = [];
       $("#sortbar").hidden = true;
-      $("#out").innerHTML = `<div class="state error"><h3>${esc(e.title||"Something went wrong")}</h3><p>${esc(e.title ? e.message : "Unexpected error. Try again.")}</p></div>`;
+      $("#out").innerHTML = `<div class="state error"><h2>${esc(e.title||"Something went wrong")}</h2><p>${esc(e.title ? e.message : "Unexpected error. Try again.")}</p></div>`;
     } finally {
       if (activeController === controller) activeController = null;
     }
